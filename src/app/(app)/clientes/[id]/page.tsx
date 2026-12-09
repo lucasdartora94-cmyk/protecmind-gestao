@@ -6,6 +6,7 @@ import { BotaoEnviar } from "@/components/botao-enviar";
 import { exigirPerfil, pode, PAPEIS_COMERCIAL, PAPEIS_FINANCEIRO } from "@/lib/auth";
 import { criarClienteServidor } from "@/lib/supabase/server";
 import { data, documento, moeda } from "@/lib/formato";
+import { formatarCep } from "@/lib/cep";
 import type { Cliente, MentoriaSaldo, ParcelaView } from "@/lib/tipos";
 import { SeloContrato, SeloParcela, SeloMentoria } from "@/components/selos";
 import { adicionarContato, removerContato } from "../actions";
@@ -60,7 +61,7 @@ export default async function Cliente360({ params, searchParams }: { params: Pro
             <Dado rotulo="Origem">{c.origem}</Dado>
             <Dado rotulo="E-mail">{c.email}</Dado>
             <Dado rotulo="Telefone">{c.telefone}</Dado>
-            <Dado rotulo="Cidade">{[c.cidade, c.uf].filter(Boolean).join(" / ") || null}</Dado>
+            <Dado rotulo="Endereço">{enderecoCompleto(c) || null}</Dado>
             <Dado rotulo="Segmento">{c.segmento}</Dado>
             <Dado rotulo="Cliente desde">{data(c.created_at)}</Dado>
           </dl>
@@ -196,4 +197,16 @@ export default async function Cliente360({ params, searchParams }: { params: Pro
       </div>
     </>
   );
+}
+
+function enderecoCompleto(c: Cliente) {
+  return [
+    [c.logradouro, c.numero].filter(Boolean).join(", "),
+    c.complemento,
+    c.bairro,
+    [c.cidade, c.uf].filter(Boolean).join(" / "),
+    c.cep ? `CEP ${formatarCep(c.cep)}` : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 }

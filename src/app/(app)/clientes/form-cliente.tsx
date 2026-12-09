@@ -1,9 +1,10 @@
 import { Campo, Grade } from "@/components/ui";
 import { BotaoEnviar } from "@/components/botao-enviar";
 import type { Cliente } from "@/lib/tipos";
+import { CamposEndereco } from "./campos-endereco";
 import { documento as fmtDoc } from "@/lib/formato";
 
-const ORIGENS = ["Tráfego Pago", "Indicação", "Recompra", "Orgânico", "Evento", "Outbound", "Outra"];
+const ORIGENS = ["Perpétuo", "Tráfego Pago", "Indicação", "Recompra", "Orgânico", "Evento", "Outbound", "Outra"];
 
 export function FormCliente({ acao, cliente }: { acao: (fd: FormData) => Promise<void>; cliente?: Cliente }) {
   return (
@@ -41,12 +42,7 @@ export function FormCliente({ acao, cliente }: { acao: (fd: FormData) => Promise
             ))}
           </select>
         </Campo>
-        <Campo rotulo="Cidade">
-          <input name="cidade" defaultValue={cliente?.cidade ?? ""} />
-        </Campo>
-        <Campo rotulo="UF">
-          <input name="uf" defaultValue={cliente?.uf ?? ""} maxLength={2} className="uppercase" />
-        </Campo>
+        <CamposEndereco cliente={cliente} />
       </Grade>
       <Campo rotulo="Observações">
         <textarea name="observacoes" rows={3} defaultValue={cliente?.observacoes ?? ""} />
