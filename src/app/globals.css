@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  --color-marca-50: #eef6ff;
+  --color-marca-100: #d9eaff;
+  --color-marca-600: #1d5fd1;
+  --color-marca-700: #174ca8;
+  --color-marca-900: #0f2a57;
+  --font-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  color-scheme: light;
+}
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+}
+input,
+select,
+textarea {
+  @apply rounded-md border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm outline-none focus:border-marca-600 focus:ring-2 focus:ring-marca-100 disabled:bg-slate-100;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  @apply h-4 w-4 p-0 shadow-none;
+}
