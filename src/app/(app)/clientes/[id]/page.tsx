@@ -54,7 +54,7 @@ export default async function Cliente360({ params, searchParams }: { params: Pro
       <Alertas erro={sp.erro} ok={sp.ok} />
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <Cartao titulo="Dados" className="lg:col-span-1">
+        <Cartao titulo="Dados" className="self-start lg:col-span-1">
           <dl className="grid grid-cols-2 gap-4">
             <Dado rotulo="Situação">{c.ativo ? <Selo cor="verde">Ativo</Selo> : <Selo>Inativo</Selo>}</Dado>
             <Dado rotulo="Origem">{c.origem}</Dado>
@@ -170,7 +170,7 @@ export default async function Cliente360({ params, searchParams }: { params: Pro
               {!contatos?.length && <li className="py-2 text-slate-500">Nenhum contato cadastrado.</li>}
             </ul>
             {editar && (
-              <form action={adicionarContato.bind(null, c.id)} className="mt-4 grid gap-3 border-t border-slate-100 pt-4 sm:grid-cols-5">
+              <form action={adicionarContato.bind(null, c.id)} className="mt-4 grid gap-3 border-t border-slate-100 pt-4 sm:grid-cols-4">
                 <Campo rotulo="Nome">
                   <input name="nome" required />
                 </Campo>
@@ -183,7 +183,7 @@ export default async function Cliente360({ params, searchParams }: { params: Pro
                 <Campo rotulo="Telefone">
                   <input name="telefone" />
                 </Campo>
-                <div className="flex items-end justify-between gap-2">
+                <div className="flex items-center justify-end gap-4 sm:col-span-4">
                   <label className="flex items-center gap-1 text-xs">
                     <input type="checkbox" name="principal" /> Principal
                   </label>

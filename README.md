@@ -50,3 +50,9 @@ Indicador sem base de cálculo (denominador zero) aparece como "não disponível
 
 Próximas fases (conforme a especificação): CRM com funis Inbound/Outbound, Sessões Diagnóstico,
 tráfego pago (CPL, CAC, ROAS) e dashboards de marketing.
+
+## Rodar localmente com Supabase local (opcional)
+
+Com Docker instalado: `npx supabase start` sobe o Supabase local, aplica as migrações e mostra a
+URL e a chave anon para o `.env.local` (`NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321`).
+O MFA por app autenticador já vem habilitado em `supabase/config.jsonc`.

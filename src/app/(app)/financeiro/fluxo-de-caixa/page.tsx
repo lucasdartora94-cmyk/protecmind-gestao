@@ -130,8 +130,8 @@ export default async function FluxoDeCaixa({ searchParams }: { searchParams: Pro
         {periodos.length ? <GraficoFluxo periodos={periodos} /> : <p className="text-sm text-slate-500">Sem movimentos no período.</p>}
       </Cartao>
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2">
+      <div className="grid gap-6 2xl:grid-cols-3">
+        <div className="2xl:col-span-2">
           <Tabela cabecalho={["Período", "Entradas", "Saídas", "Resultado", "Entradas previstas", "Saídas previstas", "Saldo realizado", "Saldo previsto"]} vazio="Sem movimentos no período.">
             {periodos.map((p) => (
               <tr key={p.chave} className={sp.detalhe === p.chave ? "bg-marca-50" : "hover:bg-slate-50"}>
